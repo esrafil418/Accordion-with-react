@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
-import withShowToggle from "./HOCs/withShowToggle";
 
-const Question = ({ id, info, title, showInfo, toggleShowInfoHandler }) => {
+const Question = ({ id, info, title }) => {
+  const [showInfo, setShowInfo] = useState(false);
+
+  const toggleShowInfoHandler = () => {
+    setShowInfo((prevShowInfo) => !prevShowInfo);
+  };
   return (
     <article className="question" onClick={toggleShowInfoHandler}>
       <header>
@@ -16,4 +20,4 @@ const Question = ({ id, info, title, showInfo, toggleShowInfoHandler }) => {
   );
 };
 
-export default withShowToggle(Question);
+export default Question;

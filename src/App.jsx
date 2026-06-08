@@ -1,6 +1,6 @@
 import { useState } from "react";
-import Question from "./Components/Question";
 import data from "./data";
+import Question from "./Components/Question";
 
 function App() {
   const [infos, setInfos] = useState(data);
